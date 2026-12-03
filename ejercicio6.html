@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reto 6 - Imagen</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div class="wrap">
+<header><h1>Reto 6: Aspecto de imagen</h1><p>Obtén las dimensiones de una imagen</p></header>
+<div class="panel">
+<label>URL de la imagen</label>
+<input id="url" placeholder="https://ejemplo.com/imagen.jpg">
+<button onclick="resolver()">Calcular</button>
+<div class="result" id="resultado"></div>
+<a class="back" href="index.html">Volver al menú</a>
+</div>
+</div>
+<script>
+function resolver(){
+let img=new Image();
+img.onload=function(){
+let mcd=(a,b)=>b===0?a:mcd(b,a%b);
+let divisor=mcd(img.naturalWidth,img.naturalHeight);
+resultado.textContent="Ancho: "+img.naturalWidth+
+" px | Alto: "+img.naturalHeight+
+" px | Proporción: "+img.naturalWidth/divisor+":"+img.naturalHeight/divisor;
+};
+img.onerror=()=>resultado.textContent="No se pudo cargar la imagen. Verifica la URL.";
+img.src=url.value;
+}
+</script>
+</body>
+</html>
