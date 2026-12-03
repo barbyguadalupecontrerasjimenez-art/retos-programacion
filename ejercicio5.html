@@ -9,33 +9,35 @@
 <div class="wrap">
 <header><h1>Reto 5: Área de un polígono</h1><p>Calcula áreas de figuras</p></header>
 <div class="panel">
-<label>Figura</label>
+<label for="figura">Figura</label>
 <select id="figura" onchange="mostrar()">
 <option value="cuadrado">Cuadrado</option>
 <option value="rectangulo">Rectángulo</option>
 <option value="triangulo">Triángulo</option>
 </select>
-<label>Base o lado</label>
+<label for="base">Base o lado</label>
 <input type="number" id="base">
-<label id="etiqueta">Altura</label>
+<label id="etiqueta" for="altura">Altura</label>
 <input type="number" id="altura">
-<button onclick="resolver()">Calcular área</button>
+<button type="button" onclick="resolver()">Calcular área</button>
 <div class="result" id="resultado"></div>
 <a class="back" href="index.html">Volver al menú</a>
 </div>
 </div>
 <script>
 function mostrar(){
-etiqueta.textContent=figura.value==="cuadrado"?"Lado":"Altura";
-altura.style.display=figura.value==="cuadrado"?"none":"block";
+let figura=document.getElementById("figura"),altura=document.getElementById("altura");
+document.getElementById("etiqueta").textContent=figura.value=== "cuadrado"?"Lado":"Altura";
+altura.style.display=figura.value=== "cuadrado"?"none":"block";
 }
 function resolver(){
-let b=Number(base.value),h=Number(altura.value),area;
-if(b<=0 || (figura.value!=="cuadrado" && h<=0)){resultado.textContent="Ingresa medidas válidas";return;}
-if(figura.value==="cuadrado") area=b*b;
-else if(figura.value==="rectangulo") area=b*h;
+let figura=document.getElementById("figura").value;
+let b=Number(document.getElementById("base").value),h=Number(document.getElementById("altura").value),area;
+if(b<=0||(figura!=="cuadrado"&&h<=0)){document.getElementById("resultado").textContent="Ingresa medidas válidas";return;}
+if(figura=== "cuadrado")area=b*b;
+else if(figura=== "rectangulo")area=b*h;
 else area=b*h/2;
-resultado.textContent="El área es: "+area;
+document.getElementById("resultado").textContent="El área es: "+area;
 }
 mostrar();
 </script>

@@ -9,18 +9,18 @@
 <div class="wrap">
 <header><h1>Reto 8: Contar palabras</h1><p>Cuenta las palabras de un texto</p></header>
 <div class="panel">
-<label>Escribe una frase</label>
+<label for="texto">Escribe una frase</label>
 <textarea id="texto"></textarea>
-<button onclick="resolver()">Contar</button>
+<button type="button" onclick="resolver()">Contar</button>
 <div class="result" id="resultado"></div>
 <a class="back" href="index.html">Volver al menú</a>
 </div>
 </div>
 <script>
 function resolver(){
-let t=texto.value.trim();
-let cantidad=t===""?0:t.split(/\s+/).length;
-resultado.textContent="Cantidad de palabras: "+cantidad;
+let t=document.getElementById("texto").value.trim();
+let cantidad=t=== ""?0:t.split(/\s+/).length;
+document.getElementById("resultado").textContent="Cantidad de palabras: "+cantidad;
 }
 </script>
 </body>

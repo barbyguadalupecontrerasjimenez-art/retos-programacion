@@ -9,25 +9,23 @@
 <div class="wrap">
 <header><h1>Reto 6: Aspecto de imagen</h1><p>Obtén las dimensiones de una imagen</p></header>
 <div class="panel">
-<label>URL de la imagen</label>
-<input id="url" placeholder="https://ejemplo.com/imagen.jpg">
-<button onclick="resolver()">Calcular</button>
+<label for="url">URL de la imagen</label>
+<input type="url" id="url" placeholder="https://ejemplo.com/imagen.jpg">
+<button type="button" onclick="resolver()">Calcular</button>
 <div class="result" id="resultado"></div>
 <a class="back" href="index.html">Volver al menú</a>
 </div>
 </div>
 <script>
 function resolver(){
-let img=new Image();
+let img=new Image(),url=document.getElementById("url").value,result=document.getElementById("resultado");
 img.onload=function(){
 let mcd=(a,b)=>b===0?a:mcd(b,a%b);
 let divisor=mcd(img.naturalWidth,img.naturalHeight);
-resultado.textContent="Ancho: "+img.naturalWidth+
-" px | Alto: "+img.naturalHeight+
-" px | Proporción: "+img.naturalWidth/divisor+":"+img.naturalHeight/divisor;
+result.textContent="Ancho: "+img.naturalWidth+" px | Alto: "+img.naturalHeight+" px | Proporción: "+img.naturalWidth/divisor+":"+img.naturalHeight/divisor;
 };
-img.onerror=()=>resultado.textContent="No se pudo cargar la imagen. Verifica la URL.";
-img.src=url.value;
+img.onerror=()=>result.textContent="No se pudo cargar la imagen. Verifica la URL.";
+img.src=url;
 }
 </script>
 </body>

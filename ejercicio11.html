@@ -9,26 +9,22 @@
 <div class="wrap">
 <header><h1>Reto 11: Paréntesis equilibrados</h1><p>Comprueba los símbolos</p></header>
 <div class="panel">
-<label>Escribe una expresión</label>
-<input id="texto" placeholder="({[]})">
-<button onclick="resolver()">Comprobar</button>
+<label for="texto">Escribe una expresión</label>
+<input type="text" id="texto" placeholder="({[]})">
+<button type="button" onclick="resolver()">Comprobar</button>
 <div class="result" id="resultado"></div>
 <a class="back" href="index.html">Volver al menú</a>
 </div>
 </div>
 <script>
 function resolver(){
-let pila=[];
-let pares={")":"(","]":"[","}":"{"};
-let valido=true;
-for(let c of texto.value){
-if("([{".includes(c)) pila.push(c);
-else if(")]}".includes(c)){
-if(pila.pop()!==pares[c]){valido=false;break;}
-}
+let pila=[],pares={")":"(","]":"[","}":"{"},valido=true;
+for(let c of document.getElementById("texto").value){
+if("([{ ".includes(c))pila.push(c);
+else if(")] }".includes(c)){if(pila.pop()!==pares[c]){valido=false;break;}}
 }
 valido=valido&&pila.length===0;
-resultado.textContent=valido?"Los símbolos están equilibrados":"Los símbolos no están equilibrados";
+document.getElementById("resultado").textContent=valido?"Los símbolos están equilibrados":"Los símbolos no están equilibrados";
 }
 </script>
 </body>

@@ -9,29 +9,18 @@
 <div class="wrap">
 <header><h1>Reto 10: Código Morse</h1><p>Convierte texto a código Morse</p></header>
 <div class="panel">
-<label>Escribe un texto</label>
-<input id="texto">
-<button onclick="resolver()">Convertir</button>
+<label for="texto">Escribe un texto</label>
+<input type="text" id="texto">
+<button type="button" onclick="resolver()">Convertir</button>
 <div class="result" id="resultado"></div>
 <a class="back" href="index.html">Volver al menú</a>
 </div>
 </div>
 <script>
-const morse={
-A:".-",B:"-...",C:"-.-.",D:"-..",E:".",F:"..-.",
-G:"--.",H:"....",I:"..",J:".---",K:"-.-",L:".-..",
-M:"--",N:"-.",O:"---",P:".--.",Q:"--.-",R:".-.",
-S:"...",T:"-",U:"..-",V:"...-",W:".--",X:"-..-",
-Y:"-.--",Z:"--..",0:"-----",1:".----",2:"..---",
-3:"...--",4:"....-",5:".....",6:"-....",7:"--...",
-8:"---..",9:"----."
-};
+const morse={A:".-",B:"-...",C:"-.-.",D:"-..",E:".",F:"..-.",G:"--.",H:"....",I:"..",J:".---",K:"-.-",L:".-..",M:"--",N:"-. ",O:"---",P:".--.",Q:"--.-",R:".-.",S:"...",T:"-",U:"..-",V:"...-",W:".--",X:"-..-",Y:"-.--",Z:"--..",0:"-----",1:".----",2:"..---",3:"...--",4:"....-",5:".....",6:"-....",7:"--...",8:"---..",9:"----."};
 function resolver(){
-let t=texto.value.toUpperCase();
-resultado.textContent=Array.from(t).map(c=>{
-if(c===" ")return "/";
-return morse[c]||"?";
-}).join(" ");
+let t=document.getElementById("texto").value.toUpperCase();
+document.getElementById("resultado").textContent=Array.from(t).map(c=>c=== " "?"/":morse[c]||"?").join(" ");
 }
 </script>
 </body>

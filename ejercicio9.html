@@ -9,21 +9,18 @@
 <div class="wrap">
 <header><h1>Reto 9: Decimal a binario</h1><p>Convierte números decimales</p></header>
 <div class="panel">
-<label>Número decimal</label>
+<label for="numero">Número decimal</label>
 <input type="number" id="numero" min="0" step="1">
-<button onclick="resolver()">Convertir</button>
+<button type="button" onclick="resolver()">Convertir</button>
 <div class="result" id="resultado"></div>
 <a class="back" href="index.html">Volver al menú</a>
 </div>
 </div>
 <script>
 function resolver(){
-let n=Number(numero.value);
-if(numero.value==="" || !Number.isSafeInteger(n) || n<0){
-resultado.textContent="Ingresa un entero válido mayor o igual a cero";
-return;
-}
-resultado.textContent="En binario: "+n.toString(2);
+let campo=document.getElementById("numero"),n=Number(campo.value),r=document.getElementById("resultado");
+if(campo.value=== ""||!Number.isSafeInteger(n)||n<0){r.textContent="Ingresa un entero válido mayor o igual a cero";return;}
+r.textContent="En binario: "+n.toString(2);
 }
 </script>
 </body>

@@ -9,26 +9,20 @@
 <div class="wrap">
 <header><h1>Reto 15: Número Armstrong</h1><p>Comprueba si un número es Armstrong</p></header>
 <div class="panel">
-<label>Escribe un número</label>
+<label for="numero">Escribe un número</label>
 <input type="number" id="numero" min="0">
-<button onclick="resolver()">Comprobar</button>
+<button type="button" onclick="resolver()">Comprobar</button>
 <div class="result" id="resultado"></div>
 <a class="back" href="index.html">Volver al menú</a>
 </div>
 </div>
 <script>
 function resolver(){
-let valor=numero.value;
-if(valor==="" || !/^\d+$/.test(valor)){
-resultado.textContent="Ingresa un número entero positivo";
-return;
-}
-let digitos=Array.from(valor,Number);
-let potencia=digitos.length;
+let valor=document.getElementById("numero").value,r=document.getElementById("resultado");
+if(valor=== ""||!/^[0-9]+$/.test(valor)){r.textContent="Ingresa un número entero positivo";return;}
+let digitos=Array.from(valor,Number),potencia=digitos.length;
 let suma=digitos.reduce((total,d)=>total+Math.pow(d,potencia),0);
-resultado.textContent=suma===Number(valor)
-?"Sí, es un número Armstrong"
-:"No es un número Armstrong";
+r.textContent=suma===Number(valor)?"Sí, es un número Armstrong":"No es un número Armstrong";
 }
 </script>
 </body>

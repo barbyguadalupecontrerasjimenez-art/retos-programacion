@@ -9,17 +9,17 @@
 <div class="wrap">
 <header><h1>Reto 7: Invertir texto</h1><p>Invierte una palabra o frase</p></header>
 <div class="panel">
-<label>Escribe un texto</label>
-<input id="texto">
-<button onclick="resolver()">Invertir</button>
+<label for="texto">Escribe un texto</label>
+<input type="text" id="texto">
+<button type="button" onclick="resolver()">Invertir</button>
 <div class="result" id="resultado"></div>
 <a class="back" href="index.html">Volver al menú</a>
 </div>
 </div>
 <script>
 function resolver(){
-let t=texto.value;
-resultado.textContent=Array.from(t).reverse().join("");
+let t=document.getElementById("texto").value;
+document.getElementById("resultado").textContent=Array.from(t).reverse().join("");
 }
 </script>
 </body>

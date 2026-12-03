@@ -1,41 +1,29 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reto 2 - Anagrama</title>
-    <link rel="stylesheet" href="estilos.css">
+<meta charset="UTF-8">
+<title>Reto 2 - Anagrama</title>
+<link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-    <div class="wrap">
-        <header>
-            <h1>Reto 2: Anagrama</h1>
-            <p>Comprueba si dos palabras son anagramas</p>
-        </header>
-
-        <div class="panel">
-            <label for="a">Primera palabra</label>
-            <input type="text" id="a">
-
-            <label for="b">Segunda palabra</label>
-            <input type="text" id="b">
-
-            <button type="button" onclick="resolver()">Comprobar</button>
-            <div class="result" id="resultado"></div>
-            <a class="back" href="index.html">Volver al menú</a>
-        </div>
-    </div>
-
-    <script>
-        function resolver() {
-            let a = document.getElementById("a").value
-                .toLowerCase().replace(/\s/g, "").split("").sort().join("");
-            let b = document.getElementById("b").value
-                .toLowerCase().replace(/\s/g, "").split("").sort().join("");
-
-            document.getElementById("resultado").textContent =
-                a && b && a === b ? "Sí, son anagramas" : "No son anagramas";
-        }
-    </script>
+<div class="wrap">
+<header><h1>Reto 2: Anagrama</h1><p>Comprueba si dos palabras son anagramas</p></header>
+<div class="panel">
+<label for="a">Primera palabra</label>
+<input type="text" id="a">
+<label for="b">Segunda palabra</label>
+<input type="text" id="b">
+<button type="button" onclick="resolver()">Comprobar</button>
+<div class="result" id="resultado"></div>
+<a class="back" href="index.html">Volver al menú</a>
+</div>
+</div>
+<script>
+function resolver(){
+let a=document.getElementById("a").value.toLowerCase().replace(/\s/g,"").split("").sort().join("");
+let b=document.getElementById("b").value.toLowerCase().replace(/\s/g,"").split("").sort().join("");
+document.getElementById("resultado").textContent=a&&b&&a===b?"Sí, son anagramas":"No son anagramas";
+}
+</script>
 </body>
 </html>

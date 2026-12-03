@@ -9,21 +9,20 @@
 <div class="wrap">
 <header><h1>Reto 12: Eliminar caracteres</h1><p>Quita caracteres de un texto</p></header>
 <div class="panel">
-<label>Texto original</label>
-<input id="texto">
-<label>Caracteres que deseas eliminar</label>
-<input id="quitar">
-<button onclick="resolver()">Eliminar</button>
+<label for="texto">Texto original</label>
+<input type="text" id="texto">
+<label for="quitar">Caracteres que deseas eliminar</label>
+<input type="text" id="quitar">
+<button type="button" onclick="resolver()">Eliminar</button>
 <div class="result" id="resultado"></div>
 <a class="back" href="index.html">Volver al menú</a>
 </div>
 </div>
 <script>
 function resolver(){
-let t=texto.value;
-let q=quitar.value;
+let t=document.getElementById("texto").value,q=document.getElementById("quitar").value;
 let r=Array.from(t).filter(c=>!q.includes(c)).join("");
-resultado.textContent="Resultado: "+r;
+document.getElementById("resultado").textContent="Resultado: "+r;
 }
 </script>
 </body>
