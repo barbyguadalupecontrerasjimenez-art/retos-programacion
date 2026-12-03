@@ -1,154 +1,252 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101827">
-  <title>Retos de programación</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #101827;
-      color: #f3f6fc;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú de retos</title>
 
-    * { box-sizing: border-box; }
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
 
-    body {
-      min-height: 100vh;
-      margin: 0;
-      background:
-        radial-gradient(ellipse at 15% 0%, rgba(86, 100, 255, .22), transparent 38rem),
-        radial-gradient(ellipse at 100% 80%, rgba(0, 204, 170, .12), transparent 34rem),
-        #101827;
-    }
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #101936, #17133b, #101a36);
+            color: white;
+            padding: 35px 20px;
+        }
 
-    main {
-      width: min(1120px, calc(100% - 40px));
-      margin: 0 auto;
-      padding: 72px 0 56px;
-    }
+        .contenedor {
+            max-width: 850px;
+            margin: auto;
+        }
 
-    .intro { max-width: 680px; margin-bottom: 36px; }
+        header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
 
-    .eyebrow {
-      margin: 0 0 12px;
-      color: #a9b5ff;
-      font-size: .78rem;
-      font-weight: 750;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-    }
+        header h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
 
-    h1 {
-      margin: 0;
-      font-size: clamp(2.4rem, 7vw, 4.5rem);
-      letter-spacing: -.055em;
-      line-height: 1.04;
-    }
+        header p {
+            font-size: 13px;
+            color: #c5cce2;
+        }
 
-    .description {
-      margin: 18px 0 0;
-      color: #b6c0d1;
-      font-size: clamp(1rem, 2vw, 1.15rem);
-      line-height: 1.7;
-    }
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
 
-    .challenge-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 16px;
-    }
+        .reto {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 10px;
+            background: rgba(20, 35, 75, 0.85);
+            border: 1px solid rgba(90, 120, 190, 0.15);
+            border-radius: 9px;
+            text-decoration: none;
+            color: white;
+            transition: 0.3s;
+        }
 
-    .challenge-card {
-      display: flex;
-      min-height: 142px;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 20px;
-      border: 1px solid rgba(185, 198, 226, .15);
-      border-radius: 16px;
-      background: rgba(25, 37, 57, .82);
-      color: inherit;
-      text-decoration: none;
-      transition: transform .18s ease, border-color .18s ease, background .18s ease;
-    }
+        .reto:hover {
+            background: #263d75;
+            transform: translateY(-3px);
+            border-color: #36d5ee;
+        }
 
-    .challenge-card:hover {
-      transform: translateY(-4px);
-      border-color: #8794ff;
-      background: rgba(37, 51, 77, .96);
-    }
+        .numero {
+            min-width: 28px;
+            height: 28px;
+            background: #28b9d5;
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 12px;
+        }
 
-    .challenge-card:focus-visible {
-      outline: 3px solid #a9b5ff;
-      outline-offset: 4px;
-    }
+        .texto h3 {
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
 
-    .number {
-      color: #a9b5ff;
-      font-size: .8rem;
-      font-weight: 750;
-      letter-spacing: .12em;
-    }
+        .texto p {
+            font-size: 10px;
+            color: #aebbd8;
+        }
 
-    .card-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
+        footer {
+            text-align: center;
+            margin-top: 35px;
+            color: #8996b5;
+            font-size: 11px;
+        }
 
-    .card-bottom strong { font-size: 1.12rem; }
-    .arrow { color: #a9b5ff; font-size: 1.35rem; }
+        @media (max-width: 650px) {
+            .menu {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
 
-    footer {
-      margin-top: 32px;
-      color: #8996aa;
-      font-size: .9rem;
-      text-align: center;
-    }
-
-    @media (max-width: 520px) {
-      main { width: min(100% - 28px, 1120px); padding-top: 48px; }
-      .challenge-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-      .challenge-card { min-height: 122px; padding: 16px; }
-      .card-bottom strong { font-size: 1rem; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
-    }
-  </style>
+        @media (max-width: 350px) {
+            .menu {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
+
 <body>
-  <main>
-    <header class="intro">
-      <p class="eyebrow">Practica · Aprende · Programa</p>
-      <h1>Retos de programación</h1>
-      <p class="description">Elige un reto y pon a prueba tus habilidades. ¡Puedes avanzar a tu propio ritmo!</p>
-    </header>
 
-    <nav class="challenge-grid" aria-label="Menú de los 15 retos">
-      <a class="challenge-card" href="Reto1.html"><span class="number">RETO 01</span><span class="card-bottom"><strong>Reto 1</strong><span class="arrow" aria-hidden="true">↗</span></span></a>
-      <a class="challenge-card" href="Reto2.html"><span class="number">RETO 02</span><span class="card-bottom"><strong>Reto 2</strong><span class="arrow" aria-hidden="true">↗</span></span></a>
-      <a class="challenge-card" href="Reto3.html"><span class="number">RETO 03</span><span class="card-bottom"><strong>Reto 3</strong><span class="arrow" aria-hidden="true">↗</span></span></a>
-      <a class="challenge-card" href="Reto4.html"><span class="number">RETO 04</span><span class="card-bottom"><strong>Reto 4</strong><span class="arrow" aria-hidden="true">↗</span></span></a>
-      <a class="challenge-card" href="Reto5.html"><span class="number">RETO 05</span><span class="card-bottom"><strong>Reto 5</strong><span class="arrow" aria-hidden="true">↗</span></span></a>
-      <a class="challenge-card" href="Reto6.html"><span class="number">RETO 06</span><span class="card-bottom"><strong>Reto 6</strong><span class="arrow" aria-hidden="true">↗</span></span></a>
-      <a class="challenge-card" href="Reto7.html"><span class="number">RETO 07</span><span class="card-bottom"><strong>Reto 7</strong><span class="arrow" aria-hidden="true">↗</span></span></a>
-      <a class="challenge-card" href="Reto8.html"><span class="number">RETO 08</span><span class="card-bottom"><strong>Reto 8</strong><span class="arrow" aria-hidden="true">↗</span></span></a>
-      <a class="challenge-card" href="Reto9.html"><span class="number">RETO 09</span><span class="card-bottom"><strong>Reto 9</strong><span class="arrow" aria-hidden="true">↗</span></span></a>
-      <a class="challenge-card" href="Reto10.html"><span class="number">RETO 10</span><span class="card-bottom"><strong>Reto 10</strong><span class="arrow" aria-hidden="true">↗</span></span></a>
-      <a class="challenge-card" href="Reto11.html"><span class="number">RETO 11</span><span class="card-bottom"><strong>Reto 11</strong><span class="arrow" aria-hidden="true">↗</span></span></a>
-      <a class="challenge-card" href="Reto12.html"><span class="number">RETO 12</span><span class="card-bottom"><strong>Reto 12</strong><span class="arrow" aria-hidden="true">↗</span></span></a>
-      <a class="challenge-card" href="Reto13.html"><span class="number">RETO 13</span><span class="card-bottom"><strong>Reto 13</strong><span class="arrow" aria-hidden="true">↗</span></span></a>
-      <a class="challenge-card" href="Reto14.html"><span class="number">RETO 14</span><span class="card-bottom"><strong>Reto 14</strong><span class="arrow" aria-hidden="true">↗</span></span></a>
-      <a class="challenge-card" href="Reto15.html"><span class="number">RETO 15</span><span class="card-bottom"><strong>Reto 15</strong><span class="arrow" aria-hidden="true">↗</span></span></a>
-    </nav>
+    <div class="contenedor">
 
-    <footer>Selecciona un reto para comenzar.</footer>
-  </main>
+        <header>
+            <h1>Menú de retos</h1>
+            <p>Elige un reto y pon a prueba tu lógica</p>
+        </header>
+
+        <section class="menu">
+
+            <a href="inde.html" class="reto">
+                <div class="numero">1</div>
+                <div class="texto">
+                    <h3>Reto 1</h3>
+                    <p>Comenzar desafío</p>
+                </div>
+            </a>
+
+            <a href="ejercicio2.html" class="reto">
+                <div class="numero">2</div>
+                <div class="texto">
+                    <h3>Reto 2</h3>
+                    <p>Comenzar desafío</p>
+                </div>
+            </a>
+
+            <a href="ejercicio3.html" class="reto">
+                <div class="numero">3</div>
+                <div class="texto">
+                    <h3>Reto 3</h3>
+                    <p>Comenzar desafío</p>
+                </div>
+            </a>
+
+            <a href="ejercicio4.html" class="reto">
+                <div class="numero">4</div>
+                <div class="texto">
+                    <h3>Reto 4</h3>
+                    <p>Comenzar desafío</p>
+                </div>
+            </a>
+
+            <a href="ejercicio5.html" class="reto">
+                <div class="numero">5</div>
+                <div class="texto">
+                    <h3>Reto 5</h3>
+                    <p>Comenzar desafío</p>
+                </div>
+            </a>
+
+            <a href="ejercicio6.html" class="reto">
+                <div class="numero">6</div>
+                <div class="texto">
+                    <h3>Reto 6</h3>
+                    <p>Comenzar desafío</p>
+                </div>
+            </a>
+
+            <a href="ejercicio7.html" class="reto">
+                <div class="numero">7</div>
+                <div class="texto">
+                    <h3>Reto 7</h3>
+                    <p>Comenzar desafío</p>
+                </div>
+            </a>
+
+            <a href="ejercicio8.html" class="reto">
+                <div class="numero">8</div>
+                <div class="texto">
+                    <h3>Reto 8</h3>
+                    <p>Comenzar desafío</p>
+                </div>
+            </a>
+
+            <a href="ejercicio9.html" class="reto">
+                <div class="numero">9</div>
+                <div class="texto">
+                    <h3>Reto 9</h3>
+                    <p>Comenzar desafío</p>
+                </div>
+            </a>
+
+            <a href="ejercicio10.html" class="reto">
+                <div class="numero">10</div>
+                <div class="texto">
+                    <h3>Reto 10</h3>
+                    <p>Comenzar desafío</p>
+                </div>
+            </a>
+
+            <a href="ejercicio11.html" class="reto">
+                <div class="numero">11</div>
+                <div class="texto">
+                    <h3>Reto 11</h3>
+                    <p>Comenzar desafío</p>
+                </div>
+            </a>
+
+            <a href="ejercicio12.html" class="reto">
+                <div class="numero">12</div>
+                <div class="texto">
+                    <h3>Reto 12</h3>
+                    <p>Comenzar desafío</p>
+                </div>
+            </a>
+
+            <a href="ejercicio13.html" class="reto">
+                <div class="numero">13</div>
+                <div class="texto">
+                    <h3>Reto 13</h3>
+                    <p>Comenzar desafío</p>
+                </div>
+            </a>
+
+            <a href="ejercicio14.html" class="reto">
+                <div class="numero">14</div>
+                <div class="texto">
+                    <h3>Reto 14</h3>
+                    <p>Comenzar desafío</p>
+                </div>
+            </a>
+
+            <a href="ejercicio15.html" class="reto">
+                <div class="numero">15</div>
+                <div class="texto">
+                    <h3>Reto 15</h3>
+                    <p>Comenzar desafío</p>
+                </div>
+            </a>
+
+        </section>
+
+        <footer>
+            Proyecto de retos de programación | Python
+        </footer>
+
+    </div>
+
 </body>
 </html>
