@@ -1,252 +1,171 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Menú de retos</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-
-        body {
-            min-height: 100vh;
-            background: linear-gradient(135deg, #101936, #17133b, #101a36);
-            color: white;
-            padding: 35px 20px;
-        }
-
-        .contenedor {
-            max-width: 850px;
-            margin: auto;
-        }
-
-        header {
-            text-align: center;
-            margin-bottom: 35px;
-        }
-
-        header h1 {
-            font-size: 30px;
-            margin-bottom: 8px;
-        }
-
-        header p {
-            font-size: 13px;
-            color: #c5cce2;
-        }
-
-        .menu {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 12px;
-        }
-
-        .reto {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 15px 10px;
-            background: rgba(20, 35, 75, 0.85);
-            border: 1px solid rgba(90, 120, 190, 0.15);
-            border-radius: 9px;
-            text-decoration: none;
-            color: white;
-            transition: 0.3s;
-        }
-
-        .reto:hover {
-            background: #263d75;
-            transform: translateY(-3px);
-            border-color: #36d5ee;
-        }
-
-        .numero {
-            min-width: 28px;
-            height: 28px;
-            background: #28b9d5;
-            color: white;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 12px;
-        }
-
-        .texto h3 {
-            font-size: 12px;
-            margin-bottom: 5px;
-        }
-
-        .texto p {
-            font-size: 10px;
-            color: #aebbd8;
-        }
-
-        footer {
-            text-align: center;
-            margin-top: 35px;
-            color: #8996b5;
-            font-size: 11px;
-        }
-
-        @media (max-width: 650px) {
-            .menu {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 350px) {
-            .menu {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Selecciona uno de los 15 retos de programación y pon a prueba tu lógica.">
+  <title>Retos de Programación</title>
+  <link rel="stylesheet" href="estilos.css">
 </head>
+<body class="menu-page">
+  <main class="contenedor">
+    <header class="encabezado">
+      <span class="marca" aria-hidden="true">&lt;/&gt;</span>
+      <p class="sobretitulo">Aprende · Practica · Resuelve</p>
+      <h1>Retos de Programación</h1>
+      <p class="introduccion">Elige un desafío y pon a prueba tu lógica, paso a paso.</p>
+    </header>
 
-<body>
+    <section class="seccion-retos" aria-labelledby="titulo-retos">
+      <div class="seccion-encabezado">
+        <div>
+          <p class="sobretitulo">Tu recorrido</p>
+          <h2 id="titulo-retos">Explora los ejercicios</h2>
+        </div>
+        <span class="contador">15 ejercicios</span>
+      </div>
 
-    <div class="contenedor">
+      <nav class="menu" aria-label="Selecciona un reto de programación">
+        <a href="ejercicio1.html" class="reto">
+          <span class="numero">01</span>
+          <span class="texto">
+            <span class="nombre-reto">Reto 1</span>
+            <span class="descripcion-reto">Abrir ejercicio</span>
+          </span>
+          <span class="flecha" aria-hidden="true">→</span>
+        </a>
 
-        <header>
-            <h1>Menú de retos</h1>
-            <p>Elige un reto y pon a prueba tu lógica</p>
-        </header>
+        <a href="ejercicio2.html" class="reto">
+          <span class="numero">02</span>
+          <span class="texto">
+            <span class="nombre-reto">Reto 2</span>
+            <span class="descripcion-reto">Abrir ejercicio</span>
+          </span>
+          <span class="flecha" aria-hidden="true">→</span>
+        </a>
 
-        <section class="menu">
+        <a href="ejercicio3.html" class="reto">
+          <span class="numero">03</span>
+          <span class="texto">
+            <span class="nombre-reto">Reto 3</span>
+            <span class="descripcion-reto">Abrir ejercicio</span>
+          </span>
+          <span class="flecha" aria-hidden="true">→</span>
+        </a>
 
-            <a href="ejercicio1.html" class="reto">
-                <div class="numero">1</div>
-                <div class="texto">
-                    <h3>Reto 1</h3>
-                    <p>Comenzar desafío</p>
-                </div>
-            </a>
+        <a href="ejercicio4.html" class="reto">
+          <span class="numero">04</span>
+          <span class="texto">
+            <span class="nombre-reto">Reto 4</span>
+            <span class="descripcion-reto">Abrir ejercicio</span>
+          </span>
+          <span class="flecha" aria-hidden="true">→</span>
+        </a>
 
-            <a href="ejercicio2.html" class="reto">
-                <div class="numero">2</div>
-                <div class="texto">
-                    <h3>Reto 2</h3>
-                    <p>Comenzar desafío</p>
-                </div>
-            </a>
+        <a href="ejercicio5.html" class="reto">
+          <span class="numero">05</span>
+          <span class="texto">
+            <span class="nombre-reto">Reto 5</span>
+            <span class="descripcion-reto">Abrir ejercicio</span>
+          </span>
+          <span class="flecha" aria-hidden="true">→</span>
+        </a>
 
-            <a href="ejercicio3.html" class="reto">
-                <div class="numero">3</div>
-                <div class="texto">
-                    <h3>Reto 3</h3>
-                    <p>Comenzar desafío</p>
-                </div>
-            </a>
+        <a href="ejercicio6.html" class="reto">
+          <span class="numero">06</span>
+          <span class="texto">
+            <span class="nombre-reto">Reto 6</span>
+            <span class="descripcion-reto">Abrir ejercicio</span>
+          </span>
+          <span class="flecha" aria-hidden="true">→</span>
+        </a>
 
-            <a href="ejercicio4.html" class="reto">
-                <div class="numero">4</div>
-                <div class="texto">
-                    <h3>Reto 4</h3>
-                    <p>Comenzar desafío</p>
-                </div>
-            </a>
+        <a href="ejercicio7.html" class="reto">
+          <span class="numero">07</span>
+          <span class="texto">
+            <span class="nombre-reto">Reto 7</span>
+            <span class="descripcion-reto">Abrir ejercicio</span>
+          </span>
+          <span class="flecha" aria-hidden="true">→</span>
+        </a>
 
-            <a href="ejercicio5.html" class="reto">
-                <div class="numero">5</div>
-                <div class="texto">
-                    <h3>Reto 5</h3>
-                    <p>Comenzar desafío</p>
-                </div>
-            </a>
+        <a href="ejercicio8.html" class="reto">
+          <span class="numero">08</span>
+          <span class="texto">
+            <span class="nombre-reto">Reto 8</span>
+            <span class="descripcion-reto">Abrir ejercicio</span>
+          </span>
+          <span class="flecha" aria-hidden="true">→</span>
+        </a>
 
-            <a href="ejercicio6.html" class="reto">
-                <div class="numero">6</div>
-                <div class="texto">
-                    <h3>Reto 6</h3>
-                    <p>Comenzar desafío</p>
-                </div>
-            </a>
+        <a href="ejercicio9.html" class="reto">
+          <span class="numero">09</span>
+          <span class="texto">
+            <span class="nombre-reto">Reto 9</span>
+            <span class="descripcion-reto">Abrir ejercicio</span>
+          </span>
+          <span class="flecha" aria-hidden="true">→</span>
+        </a>
 
-            <a href="ejercicio7.html" class="reto">
-                <div class="numero">7</div>
-                <div class="texto">
-                    <h3>Reto 7</h3>
-                    <p>Comenzar desafío</p>
-                </div>
-            </a>
+        <a href="ejercicio10.html" class="reto">
+          <span class="numero">10</span>
+          <span class="texto">
+            <span class="nombre-reto">Reto 10</span>
+            <span class="descripcion-reto">Abrir ejercicio</span>
+          </span>
+          <span class="flecha" aria-hidden="true">→</span>
+        </a>
 
-            <a href="ejercicio8.html" class="reto">
-                <div class="numero">8</div>
-                <div class="texto">
-                    <h3>Reto 8</h3>
-                    <p>Comenzar desafío</p>
-                </div>
-            </a>
+        <a href="ejercicio11.html" class="reto">
+          <span class="numero">11</span>
+          <span class="texto">
+            <span class="nombre-reto">Reto 11</span>
+            <span class="descripcion-reto">Abrir ejercicio</span>
+          </span>
+          <span class="flecha" aria-hidden="true">→</span>
+        </a>
 
-            <a href="ejercicio9.html" class="reto">
-                <div class="numero">9</div>
-                <div class="texto">
-                    <h3>Reto 9</h3>
-                    <p>Comenzar desafío</p>
-                </div>
-            </a>
+        <a href="ejercicio12.html" class="reto">
+          <span class="numero">12</span>
+          <span class="texto">
+            <span class="nombre-reto">Reto 12</span>
+            <span class="descripcion-reto">Abrir ejercicio</span>
+          </span>
+          <span class="flecha" aria-hidden="true">→</span>
+        </a>
 
-            <a href="ejercicio10.html" class="reto">
-                <div class="numero">10</div>
-                <div class="texto">
-                    <h3>Reto 10</h3>
-                    <p>Comenzar desafío</p>
-                </div>
-            </a>
+        <a href="ejercicio13.html" class="reto">
+          <span class="numero">13</span>
+          <span class="texto">
+            <span class="nombre-reto">Reto 13</span>
+            <span class="descripcion-reto">Abrir ejercicio</span>
+          </span>
+          <span class="flecha" aria-hidden="true">→</span>
+        </a>
 
-            <a href="ejercicio11.html" class="reto">
-                <div class="numero">11</div>
-                <div class="texto">
-                    <h3>Reto 11</h3>
-                    <p>Comenzar desafío</p>
-                </div>
-            </a>
+        <a href="ejercicio14.html" class="reto">
+          <span class="numero">14</span>
+          <span class="texto">
+            <span class="nombre-reto">Reto 14</span>
+            <span class="descripcion-reto">Abrir ejercicio</span>
+          </span>
+          <span class="flecha" aria-hidden="true">→</span>
+        </a>
 
-            <a href="ejercicio12.html" class="reto">
-                <div class="numero">12</div>
-                <div class="texto">
-                    <h3>Reto 12</h3>
-                    <p>Comenzar desafío</p>
-                </div>
-            </a>
+        <a href="ejercicio15.html" class="reto">
+          <span class="numero">15</span>
+          <span class="texto">
+            <span class="nombre-reto">Reto 15</span>
+            <span class="descripcion-reto">Abrir ejercicio</span>
+          </span>
+          <span class="flecha" aria-hidden="true">→</span>
+        </a>
+      </nav>
+    </section>
 
-            <a href="ejercicio13.html" class="reto">
-                <div class="numero">13</div>
-                <div class="texto">
-                    <h3>Reto 13</h3>
-                    <p>Comenzar desafío</p>
-                </div>
-            </a>
-
-            <a href="ejercicio14.html" class="reto">
-                <div class="numero">14</div>
-                <div class="texto">
-                    <h3>Reto 14</h3>
-                    <p>Comenzar desafío</p>
-                </div>
-            </a>
-
-            <a href="ejercicio15.html" class="reto">
-                <div class="numero">15</div>
-                <div class="texto">
-                    <h3>Reto 15</h3>
-                    <p>Comenzar desafío</p>
-                </div>
-            </a>
-
-        </section>
-
-        <footer>
-            Proyecto de retos de programación | Python
-        </footer>
-
-    </div>
-
+    <footer class="pie">
+      Proyecto de retos de programación
+    </footer>
+  </main>
 </body>
 </html>
