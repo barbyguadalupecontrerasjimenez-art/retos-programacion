@@ -1,0 +1,31 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reto 2 - Anagrama</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div class="wrap">
+<header><h1>Reto 2: Anagrama</h1><p>Comprueba si dos palabras son anagramas</p></header>
+<div class="panel">
+<label>Primera palabra</label>
+<input id="a">
+<label>Segunda palabra</label>
+<input id="b">
+<button onclick="resolver()">Comprobar</button>
+<div class="result" id="resultado"></div>
+<a class="back" href="index.html">Volver al menú</a>
+</div>
+</div>
+<script>
+function resolver(){
+let a=document.getElementById("a").value.toLowerCase().replace(/\s/g,"").split("").sort().join("");
+let b=document.getElementById("b").value.toLowerCase().replace(/\s/g,"").split("").sort().join("");
+document.getElementById("resultado").textContent=
+a && b && a===b ? "Sí, son anagramas" : "No son anagramas";
+}
+</script>
+</body>
+</html>
