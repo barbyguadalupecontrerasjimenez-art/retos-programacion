@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reto 5 - Área</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div class="wrap">
+<header><h1>Reto 5: Área de un polígono</h1><p>Calcula áreas de figuras</p></header>
+<div class="panel">
+<label>Figura</label>
+<select id="figura" onchange="mostrar()">
+<option value="cuadrado">Cuadrado</option>
+<option value="rectangulo">Rectángulo</option>
+<option value="triangulo">Triángulo</option>
+</select>
+<label>Base o lado</label>
+<input type="number" id="base">
+<label id="etiqueta">Altura</label>
+<input type="number" id="altura">
+<button onclick="resolver()">Calcular área</button>
+<div class="result" id="resultado"></div>
+<a class="back" href="index.html">Volver al menú</a>
+</div>
+</div>
+<script>
+function mostrar(){
+etiqueta.textContent=figura.value==="cuadrado"?"Lado":"Altura";
+altura.style.display=figura.value==="cuadrado"?"none":"block";
+}
+function resolver(){
+let b=Number(base.value),h=Number(altura.value),area;
+if(b<=0 || (figura.value!=="cuadrado" && h<=0)){resultado.textContent="Ingresa medidas válidas";return;}
+if(figura.value==="cuadrado") area=b*b;
+else if(figura.value==="rectangulo") area=b*h;
+else area=b*h/2;
+resultado.textContent="El área es: "+area;
+}
+mostrar();
+</script>
+</body>
+</html>
