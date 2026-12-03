@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reto 14 - Factorial</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div class="wrap">
+<header><h1>Reto 14: Factorial</h1><p>Calcula el factorial de un número</p></header>
+<div class="panel">
+<label>Escribe un número (0 a 170)</label>
+<input type="number" id="numero" min="0" max="170">
+<button onclick="resolver()">Calcular</button>
+<div class="result" id="resultado"></div>
+<a class="back" href="index.html">Volver al menú</a>
+</div>
+</div>
+<script>
+function factorial(n){
+if(n===0 || n===1)return 1;
+return n*factorial(n-1);
+}
+function resolver(){
+let n=Number(numero.value);
+if(numero.value==="" || !Number.isInteger(n) || n<0 || n>170){
+resultado.textContent="Ingresa un entero entre 0 y 170";
+return;
+}
+resultado.textContent="El factorial es: "+factorial(n);
+}
+</script>
+</body>
+</html>
